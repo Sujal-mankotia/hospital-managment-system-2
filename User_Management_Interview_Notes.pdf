@@ -1,0 +1,129 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 2562 >>
+stream
+BT
+/F1 12 Tf
+14 TL
+72 740 Td
+(Hospital User Management - Interview Notes) Tj
+T*
+() Tj
+T*
+(1. What this screen does) Tj
+T*
+(   - The Admin Users page fetches every user from GET /api/users.) Tj
+T*
+(   - It shows each user with name, email, role, joined date, and actions.) Tj
+T*
+(   - It also shows role summary cards for admin, doctor, receptionist, patient, lab technician, and pharmacist.) Tj
+T*
+() Tj
+T*
+(2. How users are created) Tj
+T*
+(   - Public signup creates only patients.) Tj
+T*
+(   - In authController.signup, the role is forced to patient.) Tj
+T*
+(   - Admin creation uses POST /api/users and can set any allowed role.) Tj
+T*
+(   - The allowed roles come from the User model enum.) Tj
+T*
+(   - The create user form on the UI sends name, email, password, and role.) Tj
+T*
+() Tj
+T*
+(3. Where the initial admins and doctors come from) Tj
+T*
+(   - seed.js inserts one admin, several doctors, receptionists, lab technicians, and pharmacists.) Tj
+T*
+(   - config/db.js also creates a default admin if none exists when the app connects to MongoDB.) Tj
+T*
+() Tj
+T*
+(4. How the percentage is calculated) Tj
+T*
+(   - The percentage is not stored in the database.) Tj
+T*
+(   - UsersPage computes roleCounts from the loaded users array.) Tj
+T*
+(   - Each card uses pct = Math.round\\(\\(count / total\\) * 100\\).) Tj
+T*
+(   - That pct drives both the progress bar width and the text like 25% of total.) Tj
+T*
+() Tj
+T*
+(5. Important interview distinction) Tj
+T*
+(   - User accounts and doctor staff profiles are separate collections.) Tj
+T*
+(   - User: login account and role-based access.) Tj
+T*
+(   - Doctor: roster/profile used by the Doctors page and appointments flow.) Tj
+T*
+() Tj
+T*
+(6. Short interview answer) Tj
+T*
+(   - Accounts are role-based.) Tj
+T*
+(   - Patients can self-register, but admin-only APIs create staff roles.) Tj
+T*
+(   - Demo data and default admin are inserted during seeding or DB bootstrap.) Tj
+T*
+(   - The UI calculates role percentages on the client by dividing each role count by total users.) Tj
+T*
+() Tj
+T*
+(Relevant files:) Tj
+T*
+(   - hospital-ui/src/pages/Admin/UsersPage.jsx) Tj
+T*
+(   - hospital-ui/src/pages/Admin/CreateUserPage.jsx) Tj
+T*
+(   - hospital-ui/src/api/authApi.js) Tj
+T*
+(   - hospital-api/controllers/authController.js) Tj
+T*
+(   - hospital-api/controllers/userController.js) Tj
+T*
+(   - hospital-api/routes/userRoutes.js) Tj
+T*
+(   - hospital-api/models/User.js) Tj
+T*
+(   - hospital-api/seed.js) Tj
+T*
+(   - hospital-api/config/db.js) Tj
+T*
+(   - hospital-api/controllers/doctorController.js) Tj
+T*
+ET
+
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2925
+%%EOF

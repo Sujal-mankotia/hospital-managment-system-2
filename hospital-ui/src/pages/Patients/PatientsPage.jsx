@@ -243,7 +243,7 @@ export default function PatientsPage() {
               ))}
             </div>
             <h4 className="mb-3 text-sm font-semibold text-ink">Medical History</h4>
-            <MedicalTimeline items={medicalHistory[viewPatient.id] || medicalHistory['PT-20481']} />
+            <MedicalTimeline items={medicalHistory[viewPatient.id] || []} />
             <div className="mt-6 flex flex-wrap gap-2">
               <Button
                 variant="outline"

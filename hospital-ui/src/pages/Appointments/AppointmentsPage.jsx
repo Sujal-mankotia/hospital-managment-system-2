@@ -12,7 +12,6 @@ import ConfirmDialog from '../../components/common/ConfirmDialog'
 import EmptyState from '../../components/common/EmptyState'
 import AppointmentForm from '../../components/forms/AppointmentForm'
 import { WaitingListPanel, EmergencyQueuePanel } from '../../components/tables/QueuePanels'
-import { emergencyQueue as staticEmergencyQueue } from '../../data/appointments'
 import { listDoctors } from '../../api/doctorsApi'
 import { useUI } from '../../context/UIContext'
 
@@ -297,7 +296,7 @@ export default function AppointmentsPage() {
     fetch(`${API}/appointments`, {
       method: 'POST',
       headers: authHeaders(),
-      body: JSON.stringify({ ...data, status: 'Confirmed' }),
+      body: JSON.stringify(data),
     })
       .then((response) => (response.ok ? response.json() : response.json().then((error) => Promise.reject(error))))
       .then((newAppointment) => {
@@ -328,7 +327,7 @@ export default function AppointmentsPage() {
     fetch(`${API}/appointments/${rescheduleTarget.id}`, {
       method: 'PUT',
       headers: authHeaders(),
-      body: JSON.stringify({ ...data, status: 'Confirmed' }),
+      body: JSON.stringify(data),
     })
       .then((response) => (response.ok ? response.json() : response.json().then((error) => Promise.reject(error))))
       .then((updated) => {

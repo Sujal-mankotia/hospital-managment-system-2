@@ -36,13 +36,6 @@ export const departmentDistribution = [
   { name: 'General Medicine', value: 210, color: '#64748B' },
 ]
 
-export const upcomingAppointments = [
-  { time: '09:30 AM', patient: 'Ananya Sharma', doctor: 'Dr. Rohan Mehta', dept: 'Cardiology' },
-  { time: '10:00 AM', patient: 'Vikram Nair', doctor: 'Dr. Kavita Rao', dept: 'Neurology' },
-  { time: '11:15 AM', patient: 'Simran Kaur', doctor: 'Dr. Arjun Verma', dept: 'Orthopedics' },
-  { time: '01:30 PM', patient: 'Meera Iyer', doctor: 'Dr. Imran Qureshi', dept: 'Pulmonology' },
-]
-
 export const quickActions = [
   { label: 'Add Patient', icon: 'patient' },
   { label: 'Book Appointment', icon: 'appointment' },

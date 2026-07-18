@@ -57,6 +57,14 @@ const labTests = [
   'Urine Routine',
 ]
 
+const seedCounts = {
+  patients: 8,
+  appointments: 10,
+  medicines: 8,
+  bills: 8,
+  labReports: 8,
+}
+
 function pick(list, index) {
   return list[index % list.length]
 }
@@ -163,9 +171,9 @@ async function seed() {
     { name: 'Vikram Bansal', email: 'pharmacist2@meridianhealth.test', password: 'Pharma@12345', role: 'pharmacist' },
   ])
 
-  const patients = await Patient.insertMany(Array.from({ length: 50 }, (_, index) => makePatient(index + 1)))
+  const patients = await Patient.insertMany(Array.from({ length: seedCounts.patients }, (_, index) => makePatient(index + 1)))
 
-  const appointments = await Appointment.insertMany(Array.from({ length: 80 }, (_, index) => {
+  const appointments = await Appointment.insertMany(Array.from({ length: seedCounts.appointments }, (_, index) => {
     const patient = pick(patients, index)
     const doctor = pick(doctors, index + 2)
     return {
@@ -182,7 +190,7 @@ async function seed() {
     }
   }))
 
-  const medicines = await Medicine.insertMany(Array.from({ length: 40 }, (_, index) => {
+  const medicines = await Medicine.insertMany(Array.from({ length: seedCounts.medicines }, (_, index) => {
     const names = ['Paracetamol', 'Amoxicillin', 'Cetirizine', 'Metformin', 'Amlodipine', 'Pantoprazole', 'Azithromycin', 'Vitamin D3']
     const categories = ['Pain Relief', 'Antibiotic', 'Antihistamine', 'Diabetes', 'Cardiac', 'Gastro', 'Antibiotic', 'Supplement']
     const manufacturers = ['Sun Pharma', 'Cipla', 'Dr Reddy Labs', 'Lupin', 'Zydus', 'Torrent Pharma', 'Alkem', 'Mankind']
@@ -197,7 +205,7 @@ async function seed() {
     }
   }))
 
-  const bills = await Bill.insertMany(Array.from({ length: 60 }, (_, index) => {
+  const bills = await Bill.insertMany(Array.from({ length: seedCounts.bills }, (_, index) => {
     const patient = pick(patients, index)
     const itemCount = 1 + (index % 4)
     const items = Array.from({ length: itemCount }, (__, itemIndex) => ({
@@ -218,18 +226,17 @@ async function seed() {
   }))
 
   const paidBills = bills.filter((bill) => bill.status === 'paid')
-  const payments = await Payment.insertMany(Array.from({ length: 60 }, (_, index) => {
-    const bill = pick(paidBills, index)
+  const payments = await Payment.insertMany(paidBills.map((bill, index) => {
     return {
     billId: bill._id,
-    amount: index < paidBills.length ? bill.amountPaid : Math.round(bill.totalAmount * 0.5),
+    amount: bill.amountPaid,
     method: pick(paymentMethods, index),
     paidAt: futureDate(-index),
-    notes: index < paidBills.length ? 'Payment received against hospital bill.' : 'Second installment payment received.',
+    notes: 'Payment received against hospital bill.',
     }
   }))
 
-  const labReports = await LabReport.insertMany(Array.from({ length: 60 }, (_, index) => {
+  const labReports = await LabReport.insertMany(Array.from({ length: seedCounts.labReports }, (_, index) => {
     const patient = pick(patients, index + 4)
     const testName = pick(labTests, index)
     const completed = index % 4 !== 0
