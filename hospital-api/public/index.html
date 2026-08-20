@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meridian Hospital Management System</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+
+    <!-- Auth / Login View -->
+    <div id="auth-view" class="auth-container">
+      <div class="auth-banner">
+        <h1>Meridian Health System</h1>
+        <p>A unified hospital management platform for patients, doctors, appointments, and billing coordination.</p>
+      </div>
+      <div class="auth-form-box">
+        <div class="auth-header">
+          <div class="auth-brand">
+            <svg width="28" height="28" viewBox="0 0 40 40">
+              <circle cx="20" cy="20" r="19" fill="#0F6FDE" />
+              <polyline points="8,21 14,21 17,13 22,28 25,17 28,21 32,21" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Meridian Health</span>
+          </div>
+          <h2 class="auth-title">Welcome back</h2>
+          <p class="auth-subtitle">Sign in to access your hospital portal</p>
+        </div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email Address</label>
+            <input type="email" id="login-email" class="form-control" placeholder="you@meridianhealth.example" required value="sujalmankotia15@gmail.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <input type="password" id="login-password" class="form-control" placeholder="••••••••" required value="sujal2006@">
+          </div>
+
+          <div id="login-error" class="badge badge-danger" style="display:none; width: 100%; text-align: center; margin-bottom: 1rem; padding: 0.6rem;"></div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Sign In</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Dashboard Main Layout -->
+    <div id="main-view" style="display: none; width: 100%; min-height: 100vh;">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <svg width="28" height="28" viewBox="0 0 40 40">
+            <circle cx="20" cy="20" r="19" fill="#0F6FDE" />
+            <polyline points="8,21 14,21 17,13 22,28 25,17 28,21 32,21" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="sidebar-brand">Meridian Health</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a class="nav-item active" data-target="dashboard">
+            <span class="nav-icon">📊</span> Dashboard
+          </a>
+          <a class="nav-item" data-target="patients">
+            <span class="nav-icon">👥</span> Patients
+          </a>
+          <a class="nav-item" data-target="doctors">
+            <span class="nav-icon">👨‍⚕️</span> Doctors
+          </a>
+          <a class="nav-item" data-target="appointments">
+            <span class="nav-icon">📅</span> Appointments
+          </a>
+          <a class="nav-item" data-target="billing">
+            <span class="nav-icon">💳</span> Billing
+          </a>
+          <a class="nav-item admin-only" data-target="users" style="display: none;">
+            <span class="nav-icon">🔑</span> User Admin
+          </a>
+          <a class="nav-item" data-target="settings">
+            <span class="nav-icon">⚙️</span> Settings
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="user-profile-badge">
+            <div class="user-info">
+              <div class="avatar" id="user-avatar">U</div>
+              <div>
+                <div class="user-name" id="user-display-name">User</div>
+                <div class="user-role" id="user-display-role">Staff</div>
+              </div>
+            </div>
+            <button class="btn-logout" id="logout-btn" title="Sign out">🚪</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="main-wrapper">
+        <header class="top-header">
+          <div class="page-title-box">
+            <h2 id="current-page-title">Dashboard</h2>
+          </div>
+          <div id="top-action-container"></div>
+        </header>
+
+        <main class="content-body">
+          
+          <!-- View: Dashboard -->
+          <div id="view-dashboard" class="page-view">
+            <div class="grid-stats">
+              <div class="stat-card">
+                <div>
+                  <div class="stat-lbl">Total Patients</div>
+                  <div class="stat-val" id="stat-patients">0</div>
+                </div>
+                <div class="stat-icon-wrapper icon-blue">👥</div>
+              </div>
+              <div class="stat-card">
+                <div>
+                  <div class="stat-lbl">Active Doctors</div>
+                  <div class="stat-val" id="stat-doctors">0</div>
+                </div>
+                <div class="stat-icon-wrapper icon-teal">👨‍⚕️</div>
+              </div>
+              <div class="stat-card">
+                <div>
+                  <div class="stat-lbl">Appointments</div>
+                  <div class="stat-val" id="stat-appointments">0</div>
+                </div>
+                <div class="stat-icon-wrapper icon-purple">📅</div>
+              </div>
+              <div class="stat-card">
+                <div>
+                  <div class="stat-lbl">Total Bills</div>
+                  <div class="stat-val" id="stat-bills">0</div>
+                </div>
+                <div class="stat-icon-wrapper icon-amber">💳</div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3 class="panel-title">Recent Patients</h3>
+                <button class="btn btn-primary" onclick="openModal('patient-modal')">+ Add Patient</button>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Patient ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Condition / Disease</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-patients-list">
+                  <tr><td colspan="5" style="text-align: center; color: var(--text-muted);">Loading patients...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- View: Patients -->
+          <div id="view-patients" class="page-view" style="display: none;">
+            <div class="panel">
+              <div class="panel-header">
+                <h3 class="panel-title">Patient Directory</h3>
+                <button class="btn btn-primary" onclick="openModal('patient-modal')">+ New Patient</button>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Patient ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Contact</th>
+                    <th>Disease</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="patients-table-body">
+                  <tr><td colspan="7" style="text-align: center; color: var(--text-muted);">Loading patients...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- View: Doctors -->
+          <div id="view-doctors" class="page-view" style="display: none;">
+            <div class="panel-header" style="margin-bottom: 1.5rem; background: white; padding: 1rem 1.5rem; border-radius: var(--radius); border: 1px solid var(--border);">
+              <h3 class="panel-title">Medical Staff & Doctors</h3>
+              <button class="btn btn-primary" onclick="openModal('doctor-modal')">+ Add Doctor</button>
+            </div>
+            <div class="doctors-grid" id="doctors-grid-container">
+              <!-- Rendered doctor cards -->
+            </div>
+          </div>
+
+          <!-- View: Appointments -->
+          <div id="view-appointments" class="page-view" style="display: none;">
+            <div class="panel">
+              <div class="panel-header">
+                <h3 class="panel-title">Scheduled Appointments</h3>
+                <button class="btn btn-primary" onclick="openModal('appointment-modal')">+ New Appointment</button>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Appointment ID</th>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Department</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="appointments-table-body">
+                  <tr><td colspan="7" style="text-align: center; color: var(--text-muted);">Loading appointments...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- View: Billing -->
+          <div id="view-billing" class="page-view" style="display: none;">
+            <div class="panel">
+              <div class="panel-header">
+                <h3 class="panel-title">Billing & Payments</h3>
+                <button class="btn btn-primary" onclick="openModal('bill-modal')">+ Create Bill</button>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Bill ID</th>
+                    <th>Patient Name</th>
+                    <th>Amount</th>
+                    <th>Payment Method</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="billing-table-body">
+                  <tr><td colspan="5" style="text-align: center; color: var(--text-muted);">Loading billing data...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- View: Users (Admin) -->
+          <div id="view-users" class="page-view" style="display: none;">
+            <div class="panel">
+              <div class="panel-header">
+                <h3 class="panel-title">User Accounts Administration</h3>
+                <button class="btn btn-primary" onclick="openModal('user-modal')">+ Create User</button>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>User ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                  </tr>
+                </thead>
+                <tbody id="users-table-body">
+                  <tr><td colspan="4" style="text-align: center; color: var(--text-muted);">Loading users...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- View: Settings -->
+          <div id="view-settings" class="page-view" style="display: none;">
+            <div class="panel" style="padding: 2rem;">
+              <h3 class="panel-title" style="margin-bottom: 1rem;">System Settings & Status</h3>
+              <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Hospital Management System configured with Express & MongoDB backend.</p>
+
+              <div style="display: grid; gap: 1rem; max-width: 500px;">
+                <div class="form-group">
+                  <label class="form-label">Backend API URL</label>
+                  <input type="text" class="form-control" value="http://localhost:5000/api" readonly>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">System Architecture</label>
+                  <input type="text" class="form-control" value="Node.js Express REST API + MongoDB Mongoose" readonly>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Frontend Framework</label>
+                  <input type="text" class="form-control" value="Vanilla HTML5, CSS3 & JavaScript" readonly>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </main>
+      </div>
+    </div>
+
+    <!-- Modal: Add Patient -->
+    <div id="patient-modal" class="modal-overlay">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 class="modal-title">Add New Patient</h3>
+          <button class="modal-close" onclick="closeModal('patient-modal')">✕</button>
+        </div>
+        <form id="patient-form">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="patient-name" class="form-control" required placeholder="e.g. Aarav Sharma">
+          </div>
+          <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div>
+              <label class="form-label">Age</label>
+              <input type="number" id="patient-age" class="form-control" required placeholder="28">
+            </div>
+            <div>
+              <label class="form-label">Gender</label>
+              <select id="patient-gender" class="form-control">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Disease / Condition</label>
+            <input type="text" id="patient-disease" class="form-control" required placeholder="e.g. Viral Fever">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Admission Status</label>
+            <select id="patient-status" class="form-control">
+              <option value="Admitted">Admitted</option>
+              <option value="Outpatient">Outpatient</option>
+              <option value="Critical">Critical</option>
+              <option value="Discharged">Discharged</option>
+            </select>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeModal('patient-modal')">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Patient</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal: Add Doctor -->
+    <div id="doctor-modal" class="modal-overlay">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 class="modal-title">Add Doctor</h3>
+          <button class="modal-close" onclick="closeModal('doctor-modal')">✕</button>
+        </div>
+        <form id="doctor-form">
+          <div class="form-group">
+            <label class="form-label">Doctor Name</label>
+            <input type="text" id="doctor-name" class="form-control" required placeholder="Dr. Rajesh Patel">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Department</label>
+            <select id="doctor-dept" class="form-control">
+              <option value="Cardiology">Cardiology</option>
+              <option value="Neurology">Neurology</option>
+              <option value="Orthopedics">Orthopedics</option>
+              <option value="Pediatrics">Pediatrics</option>
+              <option value="General Medicine">General Medicine</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Qualification</label>
+            <input type="text" id="doctor-qual" class="form-control" placeholder="MBBS, MD Cardiology">
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeModal('doctor-modal')">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Doctor</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal: New Appointment -->
+    <div id="appointment-modal" class="modal-overlay">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 class="modal-title">Schedule Appointment</h3>
+          <button class="modal-close" onclick="closeModal('appointment-modal')">✕</button>
+        </div>
+        <form id="appointment-form">
+          <div class="form-group">
+            <label class="form-label">Patient Name</label>
+            <input type="text" id="appt-patient" class="form-control" required placeholder="Patient Name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Doctor Name</label>
+            <input type="text" id="appt-doctor" class="form-control" required placeholder="Doctor Name">
+          </div>
+          <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div>
+              <label class="form-label">Date</label>
+              <input type="date" id="appt-date" class="form-control" required>
+            </div>
+            <div>
+              <label class="form-label">Time Slot</label>
+              <input type="text" id="appt-time" class="form-control" required placeholder="10:30 AM">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeModal('appointment-modal')">Cancel</button>
+            <button type="submit" class="btn btn-primary">Book Appointment</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal: Create Bill -->
+    <div id="bill-modal" class="modal-overlay">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 class="modal-title">Generate Bill</h3>
+          <button class="modal-close" onclick="closeModal('bill-modal')">✕</button>
+        </div>
+        <form id="bill-form">
+          <div class="form-group">
+            <label class="form-label">Patient Name</label>
+            <input type="text" id="bill-patient" class="form-control" required placeholder="Patient Name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Total Amount (₹)</label>
+            <input type="number" id="bill-amount" class="form-control" required placeholder="1500">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Payment Status</label>
+            <select id="bill-status" class="form-control">
+              <option value="Paid">Paid</option>
+              <option value="Pending">Pending</option>
+            </select>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeModal('bill-modal')">Cancel</button>
+            <button type="submit" class="btn btn-primary">Generate Bill</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal: Create User (Admin) -->
+    <div id="user-modal" class="modal-overlay">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 class="modal-title">Create New User Account</h3>
+          <button class="modal-close" onclick="closeModal('user-modal')">✕</button>
+        </div>
+        <form id="user-form">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="user-name-input" class="form-control" required placeholder="Name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" id="user-email-input" class="form-control" required placeholder="user@meridian.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" id="user-password-input" class="form-control" required placeholder="••••••••">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Role</label>
+            <select id="user-role-input" class="form-control">
+              <option value="doctor">Doctor</option>
+              <option value="receptionist">Receptionist</option>
+              <option value="admin">Admin</option>
+              <option value="patient">Patient</option>
+            </select>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeModal('user-modal')">Cancel</button>
+            <button type="submit" class="btn btn-primary">Create User Account</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

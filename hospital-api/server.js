@@ -1,3 +1,5 @@
+import path from 'path'
+import { fileURLToPath } from 'url'
 import express from 'express'
 import cors from 'cors'
 import dotenv from 'dotenv'
@@ -17,37 +19,20 @@ import settingsRoutes from './routes/settingsRoutes.js'
 
 dotenv.config()
 
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+
 const app = express()
 const PORT = process.env.PORT || 5000
 
-const allowedOrigins = [
-  process.env.CLIENT_URL,
-  'http://localhost:5173',
-  'http://localhost:5174',
-  'http://localhost:5175',
-  'http://localhost:5176',
-  'http://127.0.0.1:5173',
-  'http://127.0.0.1:5174',
-  'http://127.0.0.1:5175',
-  'http://127.0.0.1:5176',
-].filter(Boolean)
-
 app.use(cors({
-  origin(origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true)
-      return
-    }
-
-    callback(new Error('Not allowed by CORS'))
-  },
+  origin: true,
   credentials: true,
 }))
 app.use(express.json())
 
-app.get('/', (req, res) => {
-  res.json({ message: 'Hospital API is running' })
-})
+// Serve static frontend files
+app.use(express.static(path.join(__dirname, 'public')))
 
 const dbConnected = await connectDB()
 
@@ -66,11 +51,20 @@ if (dbConnected) {
   app.use('/api/lab-reports', labReportRoutes)
   app.use('/api/labreports', labReportRoutes)
 } else {
-  console.error('MongoDB unavailable. API routes were not mounted to prevent demo/mock data responses.')
+  console.error('MongoDB unavailable. API routes were not mounted.')
 }
 
+// Fallback for SPA routing to index.html
+app.get('*', (req, res, next) => {
+  if (req.path.startsWith('/api')) {
+    return next()
+  }
+  res.sendFile(path.join(__dirname, 'public', 'index.html'))
+})
+
 const server = app.listen(PORT, () => {
-  console.log(`API running on http://localhost:${PORT}`)
+  console.log(`Hospital Management System running at http://localhost:${PORT}`)
 })
 
 globalThis.__hospitalApiServer = server
+
